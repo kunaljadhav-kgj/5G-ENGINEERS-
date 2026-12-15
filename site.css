@@ -1,4 +1,4 @@
- :root {
+  :root {
   color-scheme: dark;
   --bg: #07111f;
   --panel: #101e30;
@@ -92,4 +92,51 @@ h1, h2, h3 { line-height: 1.12; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
+}
+
+/* Shared light white and sky-blue theme */
+:root {
+  color-scheme: light;
+  --bg: #f4faff;
+  --panel: #ffffff;
+  --panel-soft: rgba(255, 255, 255, .82);
+  --text: #17364f;
+  --muted: #5f7b91;
+  --cyan: #168fc4;
+  --gold: #168fc4;
+  --line: rgba(48, 133, 177, .2);
+  --shadow: 0 18px 48px rgba(34, 103, 140, .1);
+}
+body {
+  color: var(--text);
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse at 12% 8%, rgba(75, 190, 235, .16), transparent 34%), radial-gradient(ellipse at 90% 42%, rgba(115, 190, 255, .13), transparent 30%), linear-gradient(rgba(55, 133, 177, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(55, 133, 177, .045) 1px, transparent 1px);
+}
+.site-header { background: rgba(248, 252, 255, .9); }
+.brand-mark { color: #ffffff; background: linear-gradient(135deg, #168fc4, #75c9ef); }
+.nav-links { color: #55738a; }
+.nav-links a:hover, .footer-links a:hover { color: #087eaf; }
+.nav-cta, .button { color: #17415d; border-color: rgba(22, 143, 196, .38); }
+.nav-cta:hover, .button:hover { background: rgba(22, 143, 196, .1); }
+.button-primary { color: #ffffff; background: linear-gradient(100deg, #168fc4, #62bde8); }
+.button-primary:hover { background: linear-gradient(100deg, #087eaf, #49aee0); }
+.page-hero h1 span { color: #168fc4; }
+.panel, .person-card, .contact-item { background: linear-gradient(145deg, #ffffff, #f1f9ff); }
+.panel { box-shadow: 0 18px 48px rgba(34, 103, 140, .1); }
+.person-card:hover { border-color: rgba(22, 143, 196, .55); box-shadow: 0 14px 32px rgba(34, 103, 140, .1); }
+.person-arrow, .contact-item a { color: #087eaf; }
+.contact-item summary::marker { color: #168fc4; }
+.contact-item summary { color: #17364f; }
+.contact-art circle { fill: #e5f5ff; }
+.contact-art path { stroke: #168fc4; }
+.profile-card h2 { color: #087eaf; }
+.profile-list dt { color: #087eaf; }
+.profile-list dd, .engineering-copy p { color: #5f7b91; }
+.engineering-copy blockquote { border-color: #168fc4; color: #17364f; }
+.story-art #bg stop:first-child { stop-color: #d8f1ff; }
+.story-art #bg stop:last-child { stop-color: #f4faff; }
+.story-art text { fill: #17415d; }
+.footer { border-color: var(--line); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; }
 }
