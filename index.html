@@ -3,478 +3,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="Meet 5G Engineers — bold minds exploring engineering, technology and a brighter future.">
-  <title>5G Engineers | Build What's Next</title>
+  <meta name="theme-color" content="#f4faff">
+  <meta name="description" content="Sign in to visit 5G Engineers.">
+  <title>Welcome | 5G Engineers</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #07111f;
-      --panel: #101e30;
-      --text: #f3f8ff;
-      --muted: #a9bacd;
-      --cyan: #35e6d0;
-      --gold: #ffc765;
-      --line: rgba(180, 210, 235, .16);
-    }
-
+    :root { color-scheme: light; --ink: #17364f; --muted: #5f7b91; --blue: #168fc4; }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse at 15% 8%, rgba(53, 230, 208, .11), transparent 34%),
-        radial-gradient(ellipse at 88% 42%, rgba(93, 98, 255, .10), transparent 30%),
-        linear-gradient(rgba(120, 170, 210, .035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(120, 170, 210, .035) 1px, transparent 1px);
-      background-size: auto, auto, 44px 44px, 44px 44px;
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
+      min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px;
+      color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(ellipse at 15% 10%, rgba(75,190,235,.2), transparent 38%), radial-gradient(ellipse at 90% 85%, rgba(115,190,255,.18), transparent 34%), #f4faff;
     }
-    a { color: inherit; text-decoration: none; }
-    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      border-bottom: 1px solid var(--line);
-      background: rgba(7, 17, 31, .88);
-      backdrop-filter: blur(14px);
+    .login-card {
+      width: min(100%, 420px); padding: clamp(28px, 7vw, 44px); border: 1px solid rgba(48,133,177,.2);
+      border-radius: 24px; background: rgba(255,255,255,.92); box-shadow: 0 24px 70px rgba(34,103,140,.14);
     }
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .08em; }
-    .brand-mark {
-      width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px;
-      color: #07111f; background: linear-gradient(135deg, var(--cyan), var(--gold)); font-size: 15px;
-      box-shadow: 0 0 28px rgba(53, 230, 208, .2);
-    }
-    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: 14px; }
-    .nav-links a:hover, .text-link:hover { color: var(--cyan); }
-    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-    .nav-cta, .button {
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      border: 1px solid rgba(53, 230, 208, .45); border-radius: 999px; padding: 11px 18px;
-      color: var(--text); font-weight: 700; transition: .2s ease;
-    }
-    .nav-cta:hover, .button:hover { transform: translateY(-2px); background: rgba(53, 230, 208, .12); }
-    .hero { position: relative; overflow: hidden; padding: 94px 0 82px; }
-    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(2px); pointer-events: none; }
-    .hero::before { width: 450px; height: 450px; top: -250px; right: -70px; background: rgba(53, 230, 208, .12); }
-    .hero::after { width: 300px; height: 300px; bottom: -220px; left: -80px; background: rgba(255, 199, 101, .1); }
-    .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 46px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--cyan); font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
-    .eyebrow::before { content: ""; width: 25px; height: 1px; background: currentColor; }
-    h1 { max-width: 650px; margin: 18px 0; font-size: clamp(42px, 6vw, 76px); line-height: 1.02; letter-spacing: -.055em; }
-    h1 span {
-      color: var(--cyan);
-      background: linear-gradient(100deg, #35e6d0 5%, #a4f7df 54%, #ffc765 100%);
-      background-clip: text;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 8px 26px rgba(53, 230, 208, .16));
-    }
-    .hero-copy { max-width: 550px; margin: 0; color: var(--muted); font-size: 17px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .button-primary { border-color: transparent; color: #06151c; background: linear-gradient(100deg, var(--cyan), #8bf2d4); }
-    .button-primary:hover { background: linear-gradient(100deg, #72f4e0, var(--gold)); }
-    .button-quiet { border-color: var(--line); }
-    .hero-art {
-      width: 100%; height: auto; border: 1px solid rgba(53, 230, 208, .28); border-radius: 28px;
-      background: linear-gradient(145deg, rgba(18, 42, 62, .9), rgba(8, 19, 34, .95));
-      box-shadow: 0 26px 80px rgba(0, 0, 0, .3), 0 0 50px rgba(53, 230, 208, .08);
-      animation: art-float 7s ease-in-out infinite;
-      transition: box-shadow .3s ease, border-color .3s ease;
-    }
-    .hero-art:hover {
-      border-color: rgba(53, 230, 208, .65);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, .38), 0 0 65px rgba(53, 230, 208, .16);
-    }
-    @keyframes art-float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-9px); }
-    }
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; }
-    .metric { padding: 16px 18px; border-left: 1px solid var(--line); }
-    .metric strong { display: block; color: var(--gold); font-size: 23px; line-height: 1.2; }
-    .metric span { color: var(--muted); font-size: 12px; }
-    .section { padding: 82px 0; border-top: 1px solid var(--line); }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
-    .section-heading h2 { margin: 8px 0 0; font-size: clamp(30px, 4vw, 46px); letter-spacing: -.04em; line-height: 1.1; }
-    .section-heading p { max-width: 420px; margin: 0; color: var(--muted); }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
-    .card {
-      min-height: 238px; padding: 26px; border: 1px solid var(--line); border-radius: 20px;
-      background: linear-gradient(145deg, rgba(16, 30, 48, .92), rgba(10, 21, 36, .82));
-      transition: transform .2s ease, border-color .2s ease;
-    }
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(53, 230, 208, .62);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, .2), 0 0 30px rgba(53, 230, 208, .07);
-    }
-    .card-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; color: var(--cyan); background: rgba(53, 230, 208, .1); font-size: 21px; }
-    .card h3 { margin: 20px 0 8px; font-size: 20px; }
-    .card p { min-height: 48px; margin: 0 0 17px; color: var(--muted); font-size: 14px; }
-    .text-link { color: var(--gold); font-size: 13px; font-weight: 800; }
-    .team-band {
-      display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 36px;
-      padding: 34px; border: 1px solid var(--line); border-radius: 24px;
-      background: radial-gradient(circle at 90% 10%, rgba(53, 230, 208, .13), transparent 35%), var(--panel);
-    }
-    .team-band h2 { margin: 10px 0 12px; font-size: clamp(28px, 4vw, 42px); line-height: 1.12; letter-spacing: -.04em; }
-    .team-band p { margin: 0; color: var(--muted); }
-    .team-names { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .team-name { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; color: #dce8f4; font-size: 13px; }
-    .team-name::before { content: "✦"; margin-right: 9px; color: var(--cyan); }
-    .footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 18px; align-items: center; }
-    .footer-links { display: flex; gap: 18px; }
-    .footer-links a:hover { color: var(--cyan); }
-    @media (max-width: 760px) {
-      .nav { min-height: 68px; }
-      .nav-links { gap: 13px; }
-      .nav-links a:not(.nav-cta) { display: none; }
-      .hero { padding: 64px 0 58px; }
-      .hero-grid, .team-band { grid-template-columns: 1fr; }
-      .hero-grid { gap: 34px; }
-      .metrics { margin-top: 28px; }
-      .section { padding: 60px 0; }
-      .section-heading { align-items: start; flex-direction: column; }
-      .cards { grid-template-columns: 1fr; }
-      .card { min-height: auto; }
-      .card p { min-height: 0; }
-    }
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="Meet 5G Engineers — bold minds exploring engineering, technology and a brighter future.">
-  <title>5G Engineers | Build What's Next</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #07111f;
-      --panel: #101e30;
-      --text: #f3f8ff;
-      --muted: #a9bacd;
-      --cyan: #35e6d0;
-      --gold: #ffc765;
-      --line: rgba(180, 210, 235, .16);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse at 15% 8%, rgba(53, 230, 208, .11), transparent 34%),
-        radial-gradient(ellipse at 88% 42%, rgba(93, 98, 255, .10), transparent 30%),
-        linear-gradient(rgba(120, 170, 210, .035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(120, 170, 210, .035) 1px, transparent 1px);
-      background-size: auto, auto, 44px 44px, 44px 44px;
-      color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      border-bottom: 1px solid var(--line);
-      background: rgba(7, 17, 31, .88);
-      backdrop-filter: blur(14px);
-    }
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .08em; }
-    .brand-mark {
-      width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px;
-      color: #07111f; background: linear-gradient(135deg, var(--cyan), var(--gold)); font-size: 15px;
-      box-shadow: 0 0 28px rgba(53, 230, 208, .2);
-    }
-    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: 14px; }
-    .nav-links a:hover, .text-link:hover { color: var(--cyan); }
-    a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-    .nav-cta, .button {
-      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      border: 1px solid rgba(53, 230, 208, .45); border-radius: 999px; padding: 11px 18px;
-      color: var(--text); font-weight: 700; transition: .2s ease;
-    }
-    .nav-cta:hover, .button:hover { transform: translateY(-2px); background: rgba(53, 230, 208, .12); }
-    .hero { position: relative; overflow: hidden; padding: 94px 0 82px; }
-    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(2px); pointer-events: none; }
-    .hero::before { width: 450px; height: 450px; top: -250px; right: -70px; background: rgba(53, 230, 208, .12); }
-    .hero::after { width: 300px; height: 300px; bottom: -220px; left: -80px; background: rgba(255, 199, 101, .1); }
-    .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 46px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--cyan); font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
-    .eyebrow::before { content: ""; width: 25px; height: 1px; background: currentColor; }
-    h1 { max-width: 650px; margin: 18px 0; font-size: clamp(42px, 6vw, 76px); line-height: 1.02; letter-spacing: -.055em; }
-    h1 span {
-      color: var(--cyan);
-      background: linear-gradient(100deg, #35e6d0 5%, #a4f7df 54%, #ffc765 100%);
-      background-clip: text;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 8px 26px rgba(53, 230, 208, .16));
-    }
-    .hero-copy { max-width: 550px; margin: 0; color: var(--muted); font-size: 17px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .button-primary { border-color: transparent; color: #06151c; background: linear-gradient(100deg, var(--cyan), #8bf2d4); }
-    .button-primary:hover { background: linear-gradient(100deg, #72f4e0, var(--gold)); }
-    .button-quiet { border-color: var(--line); }
-    .hero-art {
-      width: 100%; height: auto; border: 1px solid rgba(53, 230, 208, .28); border-radius: 28px;
-      background: linear-gradient(145deg, rgba(18, 42, 62, .9), rgba(8, 19, 34, .95));
-      box-shadow: 0 26px 80px rgba(0, 0, 0, .3), 0 0 50px rgba(53, 230, 208, .08);
-      animation: art-float 7s ease-in-out infinite;
-      transition: box-shadow .3s ease, border-color .3s ease;
-    }
-    .hero-art:hover {
-      border-color: rgba(53, 230, 208, .65);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, .38), 0 0 65px rgba(53, 230, 208, .16);
-    }
-    @keyframes art-float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-9px); }
-    }
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; }
-    .metric { padding: 16px 18px; border-left: 1px solid var(--line); }
-    .metric strong { display: block; color: var(--gold); font-size: 23px; line-height: 1.2; }
-    .metric span { color: var(--muted); font-size: 12px; }
-    .section { padding: 82px 0; border-top: 1px solid var(--line); }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
-    .section-heading h2 { margin: 8px 0 0; font-size: clamp(30px, 4vw, 46px); letter-spacing: -.04em; line-height: 1.1; }
-    .section-heading p { max-width: 420px; margin: 0; color: var(--muted); }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
-    .card {
-      min-height: 238px; padding: 26px; border: 1px solid var(--line); border-radius: 20px;
-      background: linear-gradient(145deg, rgba(16, 30, 48, .92), rgba(10, 21, 36, .82));
-      transition: transform .2s ease, border-color .2s ease;
-    }
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(53, 230, 208, .62);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, .2), 0 0 30px rgba(53, 230, 208, .07);
-    }
-    .card-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; color: var(--cyan); background: rgba(53, 230, 208, .1); font-size: 21px; }
-    .card h3 { margin: 20px 0 8px; font-size: 20px; }
-    .card p { min-height: 48px; margin: 0 0 17px; color: var(--muted); font-size: 14px; }
-    .text-link { color: var(--gold); font-size: 13px; font-weight: 800; }
-    .team-band {
-      display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 36px;
-      padding: 34px; border: 1px solid var(--line); border-radius: 24px;
-      background: radial-gradient(circle at 90% 10%, rgba(53, 230, 208, .13), transparent 35%), var(--panel);
-    }
-    .team-band h2 { margin: 10px 0 12px; font-size: clamp(28px, 4vw, 42px); line-height: 1.12; letter-spacing: -.04em; }
-    .team-band p { margin: 0; color: var(--muted); }
-    .team-names { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .team-name { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; color: #dce8f4; font-size: 13px; }
-    .team-name::before { content: "✦"; margin-right: 9px; color: var(--cyan); }
-    .footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 18px; align-items: center; }
-    .footer-links { display: flex; gap: 18px; }
-    .footer-links a:hover { color: var(--cyan); }
-    @media (max-width: 760px) {
-      .nav { min-height: 68px; }
-      .nav-links { gap: 13px; }
-      .nav-links a:not(.nav-cta) { display: none; }
-      .hero { padding: 64px 0 58px; }
-      .hero-grid, .team-band { grid-template-columns: 1fr; }
-      .hero-grid { gap: 34px; }
-      .metrics { margin-top: 28px; }
-      .section { padding: 60px 0; }
-      .section-heading { align-items: start; flex-direction: column; }
-      .cards { grid-template-columns: 1fr; }
-      .card { min-height: auto; }
-      .card p { min-height: 0; }
-    }
-    @media (max-width: 460px) {
-      .shell { width: min(100% - 28px, 1120px); }
-      .brand { font-size: 12px; }
-      .brand-mark { width: 37px; height: 37px; }
-      .nav-cta { padding: 9px 12px; font-size: 12px; }
-      .metrics { gap: 4px; }
-      .metric { padding: 12px 8px; }
-      .metric strong { font-size: 19px; }
-      .metric span { font-size: 10px; }
-      .team-band { padding: 23px; }
-      .team-names { grid-template-columns: 1fr; }
-      .footer-inner { align-items: start; flex-direction: column; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
-      .hero-art { animation: none; }
-    }
-    /* Light sky-blue theme */
-    :root {
-      color-scheme: light;
-      --bg: #f4faff;
-      --panel: #ffffff;
-      --text: #17364f;
-      --muted: #5f7b91;
-      --cyan: #168fc4;
-      --gold: #168fc4;
-      --line: rgba(48, 133, 177, .2);
-    }
-    body {
-      background-color: var(--bg);
-      background-image: radial-gradient(ellipse at 12% 8%, rgba(75, 190, 235, .16), transparent 34%), radial-gradient(ellipse at 90% 42%, rgba(115, 190, 255, .13), transparent 30%), linear-gradient(rgba(55, 133, 177, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(55, 133, 177, .045) 1px, transparent 1px);
-    }
-    .site-header { background: rgba(248, 252, 255, .9); }
-    .brand-mark { color: #ffffff; background: linear-gradient(135deg, #168fc4, #75c9ef); }
-    .nav-links { color: #55738a; }
-    .nav-links a:hover, .text-link:hover, .footer-links a:hover { color: #087eaf; }
-    .nav-cta, .button { color: #17415d; border-color: rgba(22, 143, 196, .38); }
-    .nav-cta:hover, .button:hover { background: rgba(22, 143, 196, .1); }
-    .button-primary { color: #ffffff; background: linear-gradient(100deg, #168fc4, #62bde8); }
-    .button-primary:hover { background: linear-gradient(100deg, #087eaf, #49aee0); }
-    .hero::before { background: rgba(53, 170, 218, .16); }
-    .hero::after { background: rgba(99, 184, 232, .13); }
-    .hero-art { background: linear-gradient(145deg, #ffffff, #eaf7ff); box-shadow: 0 26px 70px rgba(35, 111, 153, .14), 0 0 45px rgba(53, 170, 218, .1); }
-    .hero-art:hover { box-shadow: 0 30px 80px rgba(35, 111, 153, .2), 0 0 55px rgba(53, 170, 218, .17); }
-    .hero-art rect:first-of-type { fill: #f5fbff; }
-    .hero-art #artCore stop:first-child { stop-color: #d5f2ff; }
-    .hero-art #artCore stop:last-child { stop-color: #edf8ff; }
-    .hero-art text { fill: #17415d; }
-    .metric strong { color: #087eaf; }
-    .metric { border-color: rgba(48, 133, 177, .2); }
-    .section { border-color: var(--line); }
-    .card { background: linear-gradient(145deg, #ffffff, #f1f9ff); box-shadow: 0 12px 32px rgba(34, 103, 140, .06); }
-    .card:hover { border-color: rgba(22, 143, 196, .55); box-shadow: 0 18px 42px rgba(34, 103, 140, .12); }
-    .card-icon { color: #168fc4; background: rgba(22, 143, 196, .1); }
-    .text-link { color: #087eaf; }
-    .team-band { background: radial-gradient(circle at 90% 10%, rgba(53, 170, 218, .12), transparent 35%), #ffffff; box-shadow: 0 16px 40px rgba(34, 103, 140, .08); }
-    .team-names .team-name { color: #31566f; background: rgba(235, 247, 255, .7); }
-    .team-name::before { color: #168fc4; }
-    .footer { border-color: var(--line); }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-art { animation: none; }
-    }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; font-size: 13px; font-weight: 800; letter-spacing: .09em; }
+    .brand-mark { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 14px; color: white; background: linear-gradient(135deg,#168fc4,#75c9ef); }
+    .eyebrow { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 9px 0 8px; font-size: clamp(30px, 8vw, 40px); letter-spacing: -.04em; line-height: 1.12; }
+    .intro { margin: 0 0 26px; color: var(--muted); }
+    label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 700; }
+    input { width: 100%; padding: 14px 16px; border: 1px solid rgba(48,133,177,.3); border-radius: 12px; color: var(--ink); background: #f8fcff; font: inherit; letter-spacing: .2em; }
+    input:focus { outline: 3px solid rgba(22,143,196,.2); border-color: var(--blue); }
+    button { width: 100%; margin-top: 18px; padding: 14px 18px; border: 0; border-radius: 999px; color: white; background: linear-gradient(100deg,#168fc4,#62bde8); font: inherit; font-weight: 750; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+    button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(22,143,196,.22); }
+    .error { min-height: 24px; margin: 10px 0 0; color: #b42318; font-size: 14px; }
+    :focus-visible { outline-offset: 3px; }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <nav class="nav shell" aria-label="Main navigation">
-      <a class="brand" href="index.html" aria-label="5G Engineers home">
-        <span class="brand-mark">5G</span>
-        <span>5G ENGINEERS</span>
-      </a>
-      <div class="nav-links">
-        <a href="#vision">Our vision</a>
-        <a href="About%20Us.html">About</a>
-        <a href="Profile%20Us.html">Team</a>
-        <a class="nav-cta" href="Contact%20Us.html">Let's connect <span aria-hidden="true">↗</span></a>
-      </div>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-grid shell">
-        <div>
-          <div class="eyebrow">Engineering a brighter future</div>
-          <h1>Big ideas.<br><span>Better tomorrows.</span></h1>
-          <p class="hero-copy">We are a team of curious minds exploring engineering, technology and the ideas that can shape a more connected world.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="Profile%20Us.html">Meet the team <span aria-hidden="true">→</span></a>
-            <a class="button button-quiet" href="About%20Us.html">Discover our story</a>
-          </div>
-          <div class="metrics" aria-label="Team highlights">
-            <div class="metric"><strong>5</strong><span>curious engineers</span></div>
-            <div class="metric"><strong>1 vision</strong><span>to build what’s next</span></div>
-            <div class="metric"><strong>∞</strong><span>ideas to explore</span></div>
-          </div>
-        </div>
-        <svg class="hero-art" viewBox="0 0 520 430" role="img" aria-label="A glowing connected network representing future engineering">
-          <defs>
-            <linearGradient id="artGlow" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35e6d0"/><stop offset="1" stop-color="#ffc765"/></linearGradient>
-            <radialGradient id="artCore"><stop stop-color="#1d5c66"/><stop offset="1" stop-color="#102337"/></radialGradient>
-            <filter id="softGlow"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-          </defs>
-          <rect x="1" y="1" width="518" height="428" rx="27" fill="#0b1929"/>
-          <g fill="none" stroke="#35e6d0" stroke-width="1.5" opacity=".28">
-            <path d="M0 87h102l54 54h62m302-54H418l-54 54h-62M0 340h100l58-58h60m302 58H420l-58-58h-60"/>
-            <path d="M72 0v76l44 44m332-120v76l-44 44M72 430v-76l44-44m332 120v-76l-44-44"/>
-          </g>
-          <circle cx="260" cy="205" r="126" fill="url(#artCore)" stroke="url(#artGlow)" stroke-width="2"/>
-          <circle cx="260" cy="205" r="99" fill="none" stroke="#35e6d0" stroke-width="1" stroke-dasharray="4 9" opacity=".55"/>
-          <g fill="none" stroke="url(#artGlow)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)">
-            <path d="M260 210v-71m0 71-50 30m50-30 50 30m-100 0v39m100-39v39m-50-140-32-32m32 32 32-32"/>
-            <path d="M222 164q38-36 76 0M204 143q56-54 112 0" stroke="#f3f8ff" stroke-width="3"/>
-          </g>
-          <g fill="#f3f8ff"><circle cx="260" cy="210" r="9"/><circle cx="210" cy="240" r="8" fill="#35e6d0"/><circle cx="310" cy="240" r="8" fill="#ffc765"/><circle cx="260" cy="139" r="8" fill="#ffc765"/></g>
-          <g fill="#35e6d0" filter="url(#softGlow)"><circle cx="104" cy="87" r="5"/><circle cx="416" cy="87" r="5"/><circle cx="100" cy="340" r="5"/><circle cx="420" cy="340" r="5"/></g>
-          <text x="260" y="382" text-anchor="middle" fill="#f3f8ff" font-family="system-ui,sans-serif" font-size="18" font-weight="700" letter-spacing="5">CONNECT. CREATE. ENGINEER.</text>
-        </svg>
-      </div>
-    </section>
-
-    <section class="section" id="vision">
-      <div class="shell">
-        <div class="section-heading">
-          <div><div class="eyebrow">What drives us</div><h2>Curiosity becomes possibility.</h2></div>
-          <p>Engineering is more than solving problems. It is imagining a better way forward—and having the courage to build it.</p>
-        </div>
-        <div class="cards">
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">⌁</div>
-            <h3>Connected thinking</h3>
-            <p>From communication networks to smart technology, we love exploring how ideas bring people together.</p>
-            <a class="text-link" href="IE.html">Explore engineering ↗</a>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">✳</div>
-            <h3>Made to keep learning</h3>
-            <p>Every project, question and new skill is another step toward becoming better problem-solvers.</p>
-            <a class="text-link" href="About%20Us.html">Our story ↗</a>
-          </article>
-          <article class="card">
-            <div class="card-icon" aria-hidden="true">↗</div>
-            <h3>Building the future</h3>
-            <p>We believe bold minds and teamwork can turn ambitious ideas into a brighter tomorrow.</p>
-            <a class="text-link" href="Profile%20Us.html">Meet our team ↗</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="shell team-band">
-        <div>
-          <div class="eyebrow">The people behind the ideas</div>
-          <h2>Different paths.<br>One engineering spirit.</h2>
-          <p>Meet the five members of 5G Engineers, discover what inspires each of us, and get in touch.</p>
-          <div class="hero-actions"><a class="button button-primary" href="Profile%20Us.html">View our profiles <span aria-hidden="true">→</span></a></div>
-        </div>
-        <div class="team-names" aria-label="Team members">
-          <div class="team-name">Kunal Jadhav</div>
-          <div class="team-name">Atharv Kamble</div>
-          <div class="team-name">Pratham Bandal</div>
-          <div class="team-name">Paras Badrike</div>
-          <div class="team-name">Roshan Kondar</div>
-        </div>
-      </div>
-    </section>
+  <main class="login-card">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">5G</span><span>5G ENGINEERS</span></div>
+    <div class="eyebrow">Welcome</div>
+    <h1>Good ideas start here.</h1>
+    <p class="intro">Enter the access code to explore our website.</p>
+    <form id="login-form">
+      <label for="access-code">Access code</label>
+      <input id="access-code" name="access-code" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required aria-describedby="login-error">
+      <button type="submit">Open website <span aria-hidden="true">→</span></button>
+      <p class="error" id="login-error" role="alert" aria-live="polite"></p>
+    </form>
   </main>
+  <script>
+    const loginForm = document.getElementById('login-form');
+    const accessCode = document.getElementById('access-code');
+    const loginError = document.getElementById('login-error');
 
-  <footer class="footer">
-    <div class="footer-inner shell">
-      <span>© 5G Engineers · Bold minds. Brighter future.</span>
-      <div class="footer-links">
-        <a href="About%20Us.html">About</a>
-        <a href="Profile%20Us.html">Profiles</a>
-        <a href="Contact%20Us.html">Contact</a>
-      </div>
-    </div>
-  </footer>
+    if (sessionStorage.getItem('siteAccess') === 'granted') {
+      window.location.replace('home.html');
+    }
+
+    loginForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (accessCode.value === '1234') {
+        sessionStorage.setItem('siteAccess', 'granted');
+        window.location.href = 'home.html';
+        return;
+      }
+      loginError.textContent = 'That code is not correct. Please try again.';
+      accessCode.value = '';
+      accessCode.focus();
+    });
+  </script>
 </body>
 </html>
-                                                  </html>
+
+      
+      
+      
+    
+    
+
                                                       
